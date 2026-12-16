@@ -1,24 +1,34 @@
 # keleBlog
 
-学习笔记与技术博客 —— Kafka、AI 与后端那些事
+**English** · [简体中文](README.zh-CN.md)
 
-[在线阅读](https://kele0808.github.io/keleBlog/)
+[**Read the blog →**](https://kele0808.github.io/keleBlog/) · [Projects](https://kele0808.github.io/keleBlog/projects/) · [RSS](https://kele0808.github.io/keleBlog/index.xml)
 
+I write about the questions that come up while I build AI agents and study distributed systems. Most posts are in Chinese. The notes pair source code with experiments and explain which design choices I would make again.
 
-## 目录结构
+## Pick a starting point
+
+| Question | Reading |
+| --- | --- |
+| How should a long-running agent handle facts that change? | [Adaptive memory research plan](https://kele0808.github.io/keleBlog/posts/agent-memory-research-roadmap-2027/) |
+| What should I study to build an agent runtime? | [Agent infrastructure roadmap](https://kele0808.github.io/keleBlog/posts/agent-infra-roadmap/) |
+| Where should I start reading Kafka’s source? | [From producer to broker](https://kele0808.github.io/keleBlog/posts/kafka-source-code-plan/) |
+| How do regression, trees and clustering fit together? | [Machine learning notes](https://kele0808.github.io/keleBlog/posts/ml-notes-foundations/) |
+
+## Preview the site
+
+Use **Hugo Extended 0.148.0**, the version used by [GitHub Pages CI](.github/workflows/deploy.yml). The [PaperMod theme](themes/PaperMod/) is included in the repository.
+
+```bash
+git clone https://github.com/kele0808/keleBlog.git
+cd keleBlog
+hugo server -D
 ```
-keleBlog/
-├── archetypes/          # 新文章模板
-├── assets/              # 需要经过 Hugo Pipes 处理的资源
-├── content/             # 所有 Markdown 内容
-│   ├── archives.md      # 归档页
-│   ├── search.md        # 搜索页
-│   └── posts/           # 博客文章
-├── data/                # 数据文件（YAML/JSON/TOML）
-├── i18n/                # 多语言翻译
-├── layouts/             # 自定义模板（覆盖主题）
-├── static/              # 直接拷贝到根目录的静态文件（favicon 等）
-├── themes/PaperMod/     # 主题
-├── hugo.toml            # 站点配置
-└── .github/workflows/   # GitHub Actions 自动部署
-```
+
+Open the URL printed by Hugo. The `-D` flag includes drafts in the preview. Run `hugo --gc --minify` to build the published version in `public/`.
+
+## Where things live
+
+- [Posts](content/posts/) and [series](content/series/) hold the Markdown sources.
+- [Layouts](layouts/) and [assets](assets/) customize the theme.
+- [hugo.toml](hugo.toml) sets the site URL, navigation and publishing options. Pushes to `main` trigger the Pages deployment.
